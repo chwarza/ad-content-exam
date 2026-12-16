@@ -626,8 +626,10 @@
 
     /* SVG 박스 */
     .svg-compare-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
+    .svg-triple-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0; }
     @media (min-width: 640px) {
       .svg-compare-grid { grid-template-columns: 1fr 1fr; }
+      .svg-triple-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .svg-card {
       border: 2px solid var(--ij-navy);
@@ -927,13 +929,13 @@
           <span>2D IMAGE</span><span>◈</span>
           <span>MOTION GRAPHIC</span><span>✦</span>
           <span>PHOTOSHOP</span><span>◈</span>
-          <span>ILLUSTRATOR</span><span>✦</span>
+          <span>ILLUSTRATOR &amp; FIGMA</span><span>✦</span>
           <span>27 QUESTIONS · 100 PTS</span><span>◈</span>
           <span>#ADCONTENT</span><span>✦</span>
           <span>2D IMAGE</span><span>◈</span>
           <span>MOTION GRAPHIC</span><span>✦</span>
           <span>PHOTOSHOP</span><span>◈</span>
-          <span>ILLUSTRATOR</span><span>✦</span>
+          <span>ILLUSTRATOR &amp; FIGMA</span><span>✦</span>
           <span>27 QUESTIONS · 100 PTS</span><span>◈</span>
         </div>
       </div>
@@ -959,7 +961,7 @@
       <button type="button" data-filter="2d" onclick="setFilter('2d')" class="filter-btn">01 2D 이론 · 8</button>
       <button type="button" data-filter="motion" onclick="setFilter('motion')" class="filter-btn">02 모션·기획 · 8</button>
       <button type="button" data-filter="ps" onclick="setFilter('ps')" class="filter-btn">03 포토샵 · 6</button>
-      <button type="button" data-filter="ai" onclick="setFilter('ai')" class="filter-btn">04 일러스트 · 5</button>
+      <button type="button" data-filter="ai" onclick="setFilter('ai')" class="filter-btn">04 도형·일러스트 · 5</button>
       <button type="button" data-filter="wrong" id="tab-wrong" onclick="setFilter('wrong')" class="filter-btn is-wrong hidden">오답만 보기</button>
     </div>
 
@@ -1010,8 +1012,8 @@
           <span>학습지 확인 사항</span>
         </div>
         <ul class="footer-list">
-          <li>• 필기 정리 기준 인쇄 해상도 <strong>300 dpi 이상</strong>, 기본 도형 3종과 변형 · 도형 조합 방법 4가지 · 캐릭터 도형 공식을 모두 반영했습니다.</li>
-          <li>• 학습지 내 비어 있던 빈칸 5곳(<strong>점</strong>, <strong>선</strong>, <strong>질감[시각적/촉각적]</strong>, <strong>스토리보드</strong>)도 문항에 포함했습니다.</li>
+          <li>• 공식 학습지(2D 그래픽 제작 · 모션 그래픽 영상제작 · 활동 1 타이포그래피/도형/캐릭터/패스파인더/피그마) 전 범위를 반영했습니다.</li>
+          <li>• 인쇄 해상도 <strong>300 dpi 이상</strong>, 기본 도형 3종의 인상·변형, 도형 조합 4방법, 캐릭터 제작 추천 순서(<strong>형태 &gt; 표정 &gt; 동작 &gt; 개성</strong>)까지 포함했습니다.</li>
         </ul>
       </div>
       <div class="footer-brand">
@@ -1027,7 +1029,7 @@
       '2d': { code: '01', en: '2D IMAGE', label: '2D 이미지 이론', short: '2D 이론' },
       'motion': { code: '02', en: 'MOTION', label: '모션 그래픽·기획', short: '모션·기획' },
       'ps': { code: '03', en: 'PHOTOSHOP', label: '포토샵 기능', short: '포토샵' },
-      'ai': { code: '04', en: 'ILLUSTRATOR', label: '일러스트·도형·캐릭터', short: '일러스트·도형' }
+      'ai': { code: '04', en: 'SHAPES · AI', label: '도형·일러스트·피그마', short: '도형·일러스트' }
     };
 
     const SVGS = {
@@ -1093,17 +1095,73 @@
           </svg>
         </div>
       `,
-      pathfinder: `
+      shapeCombine: `
+        <div class="svg-triple-grid">
+          <div class="svg-card">
+            <svg viewBox="0 0 180 86" style="width:100%;max-width:180px;height:auto" role="img" aria-label="합치기 구름 예시">
+              <rect x="3" y="3" width="174" height="80" fill="#ffffff" stroke="#0f2a4f" stroke-width="2"/>
+              <g fill="none" stroke="#4f6b8a" stroke-width="1.3">
+                <circle cx="32" cy="48" r="14"/><circle cx="48" cy="36" r="16"/><circle cx="64" cy="48" r="14"/>
+              </g>
+              <path d="M 86 44 L 101 44 M 96 39 L 102 44 L 96 49" fill="none" stroke="#1c64c8" stroke-width="2"/>
+              <path d="M 118 60 C 110 60 107 50 114 45 C 114 34 128 28 138 33 C 147 28 160 35 159 45 C 166 49 164 60 155 60 Z" fill="#5cb0f1" stroke="#0f2a4f" stroke-width="2"/>
+            </svg>
+            <span class="svg-caption">합치기(Union) → 구름</span>
+          </div>
+          <div class="svg-card">
+            <svg viewBox="0 0 180 86" style="width:100%;max-width:180px;height:auto" role="img" aria-label="빼기 초승달 예시">
+              <rect x="3" y="3" width="174" height="80" fill="#ffffff" stroke="#0f2a4f" stroke-width="2"/>
+              <circle cx="38" cy="43" r="20" fill="#b0cfee" stroke="#0f2a4f" stroke-width="1.4"/>
+              <circle cx="52" cy="43" r="20" fill="#ffffff" fill-opacity="0.72" stroke="#1c64c8" stroke-width="1.6"/>
+              <path d="M 84 44 L 99 44 M 94 39 L 100 44 L 94 49" fill="none" stroke="#1c64c8" stroke-width="2"/>
+              <path d="M 142 23 A 21 21 0 1 0 142 63 A 17 17 0 1 1 142 23 Z" fill="#1c64c8" stroke="#0f2a4f" stroke-width="2"/>
+            </svg>
+            <span class="svg-caption">빼기(Subtract) → 초승달</span>
+          </div>
+          <div class="svg-card">
+            <svg viewBox="0 0 180 86" style="width:100%;max-width:180px;height:auto" role="img" aria-label="교차 렌즈 눈 예시">
+              <rect x="3" y="3" width="174" height="80" fill="#ffffff" stroke="#0f2a4f" stroke-width="2"/>
+              <circle cx="46" cy="31" r="18" fill="none" stroke="#0f2a4f" stroke-width="1.5"/>
+              <circle cx="46" cy="55" r="18" fill="none" stroke="#1c64c8" stroke-width="1.5"/>
+              <path d="M 84 44 L 99 44 M 94 39 L 100 44 L 94 49" fill="none" stroke="#1c64c8" stroke-width="2"/>
+              <path d="M 114 43 Q 138 22 162 43 Q 138 64 114 43 Z" fill="#0f2a4f"/>
+              <circle cx="138" cy="43" r="6.5" fill="#ffffff"/>
+            </svg>
+            <span class="svg-caption">교차(Intersect) → 렌즈/눈</span>
+          </div>
+        </div>
+      `,
+      pathfinderPanel: `
         <div class="svg-panel">
-          <div class="svg-kicker">ILLUSTRATOR · 원본 배치 [뒤: 사각형 / 앞: 원]</div>
-          <svg viewBox="0 0 260 98" style="width:100%;max-width:260px;height:auto" role="img" aria-label="패스파인더 원본 도형">
-            <rect x="3" y="4" width="254" height="90" fill="#ffffff" stroke="#0f2a4f" stroke-width="2"/>
-            <rect x="22" y="18" width="66" height="62" fill="#5cb0f1" stroke="#0f2a4f" stroke-width="2"/>
-            <circle cx="92" cy="49" r="29" fill="#1c64c8" fill-opacity="0.88" stroke="#0f2a4f" stroke-width="2"/>
-            <text x="50" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2a4f">뒤</text>
-            <text x="97" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">앞</text>
-            <text x="190" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#1c64c8">Minus Front</text>
-            <text x="190" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#4f6b8a">실행 시 결과는?</text>
+          <div class="svg-kicker">ILLUSTRATOR &amp; FIGMA · 패스파인더 Shape Modes 4종</div>
+          <svg viewBox="0 0 440 88" style="width:100%;max-width:440px;height:auto" role="img" aria-label="패스파인더 4가지 기본 모드 아이콘">
+            <rect x="3" y="3" width="434" height="82" fill="#ffffff" stroke="#0f2a4f" stroke-width="2"/>
+            <!-- 1. Unite -->
+            <g transform="translate(28, 12)">
+              <rect x="0" y="0" width="26" height="26" fill="#0f2a4f"/>
+              <rect x="14" y="14" width="26" height="26" fill="#0f2a4f"/>
+              <text x="20" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2a4f">Unite</text>
+            </g>
+            <!-- 2. Minus Front -->
+            <g transform="translate(136, 12)">
+              <rect x="0" y="0" width="26" height="26" fill="#0f2a4f"/>
+              <rect x="14" y="14" width="26" height="26" fill="#ffffff" stroke="#0f2a4f" stroke-width="1.8"/>
+              <text x="20" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2a4f">Minus Front</text>
+            </g>
+            <!-- 3. Intersect / ? -->
+            <g transform="translate(254, 12)">
+              <rect x="0" y="0" width="26" height="26" fill="#ffffff" stroke="#0f2a4f" stroke-width="1.8"/>
+              <rect x="14" y="14" width="26" height="26" fill="#ffffff" stroke="#0f2a4f" stroke-width="1.8"/>
+              <rect x="14" y="14" width="12" height="12" fill="#1c64c8"/>
+              <text x="20" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#1c64c8">( A )</text>
+            </g>
+            <!-- 4. Exclude / ? -->
+            <g transform="translate(362, 12)">
+              <rect x="0" y="0" width="26" height="26" fill="#5cb0f1" stroke="#0f2a4f" stroke-width="1.5"/>
+              <rect x="14" y="14" width="26" height="26" fill="#5cb0f1" stroke="#0f2a4f" stroke-width="1.5"/>
+              <rect x="14" y="14" width="12" height="12" fill="#ffffff"/>
+              <text x="20" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#1c64c8">( B )</text>
+            </g>
           </svg>
         </div>
       `
@@ -1327,56 +1385,57 @@
       },
       {
         id: 17, domain: 'ai', kind: 'mcq', points: 3,
-        stem: '일러스트레이션 제작 시 사용하는 <strong>기본 도형 3종(원 · 사각형 · 삼각형)과 변형</strong>에 대한 설명으로 옳지 <u>않은</u> 것은?',
+        stem: '활동 학습지의 <strong>기본 도형 3종(원 · 사각형 · 삼각형)이 주는 인상과 변형 방법</strong>에 대한 설명으로 옳지 <u>않은</u> 것은?',
         options: [
-          '원은 타원(늘이기), 반원, 일부만 남기는 호(Arc) 형태로 변형하여 활용할 수 있다.',
-          '사각형은 둥근 모서리(라운드), 정사각형↔직사각형 변환, 회전 등으로 변형할 수 있다.',
-          '삼각형은 높이·너비 조절, 회전·반전, 모서리 둥글게 처리 등으로 형태를 바꿀 수 있다.',
-          '기본 도형 3종의 공통 변형 방법에는 크기 조절·회전·반전만 포함되며, 모서리 둥글기는 사각형에만 적용할 수 있다.',
-          '기본 도형 3종의 공통 변형 요소는 크기 조절, 회전, 반전, 모서리 둥글기이다.'
+          '디자인 툴에서 가장 쉬운 작업은 도형 도구로 만드는 것이며, 펜툴로 곡선을 직접 그리는 것보다 초보자에게 쉽고 결과가 깔끔하다.',
+          '원은 부드럽고 귀엽고 친근한 인상을 주며, 타원(늘이기)·반원·호(일부만 남기기)로 변형할 수 있다.',
+          '사각형은 단단하고 안정적이며 믿음직한 인상을 주고, 둥근 모서리(라운드)·정사각↔직사각·회전으로 변형한다.',
+          '삼각형은 부드럽고 안정적인 인상을 주며, 모서리 둥글기 변형은 사각형에만 가능하고 삼각형에는 적용할 수 없다.',
+          '기본 도형 3종의 공통 변형 방법은 크기 조절, 회전, 반전, 모서리 둥글기이다.'
         ],
         answer: 3,
-        explanation: '기본 도형 3종(원·사각형·삼각형)의 <strong>공통 변형</strong>은 <strong>크기 조절, 회전, 반전, 모서리 둥글기</strong> 4가지이며, 삼각형 역시 모서리를 둥글게 변형할 수 있습니다.'
+        explanation: '학습지 표에 따르면 <strong>삼각형</strong>은 <strong>날카롭고 역동적이며 방향성</strong>을 주는 도형으로, 높이/너비 조절·회전/반전·<strong>모서리 둥글게</strong> 변형이 가능합니다.'
       },
       {
         id: 18, domain: 'ai', kind: 'mcq', points: 4,
-        stem: '도형을 결합해 형태를 만드는 <strong>도형 조합 방법 4가지(겹치기 · 합치기 · 빼기 · 교차)</strong> 중, 아래 그림처럼 사각형(뒤) 위에 원(앞)이 겹쳐 있을 때 <strong>「빼기(Minus Front)」</strong>를 실행한 결과와 원리로 옳은 것은?',
-        svg: 'pathfinder',
+        stem: '다음 그림과 함께 학습한 <strong>도형을 조합하는 4가지 방법(겹치기 · 합치기 · 빼기 · 교차)</strong>에 대한 설명으로 옳지 <u>않은</u> 것은?',
+        svg: 'shapeCombine',
         options: [
-          '합치기 — 여러 도형을 하나의 덩어리로 합쳐 원과 사각형이 단일 형태가 된다.',
-          '빼기 — 앞 도형(원)으로 뒤 도형(사각형)을 오려내어 사각형에서 겹친 부분이 파여 나간다.',
-          '교차 — 앞 도형과 뒤 도형이 서로 겹친 가운데 부분만 남긴다.',
-          '겹치기(레이어) — 도형을 쌓아 형태를 만들며, 쌓는 순서와 무관하게 항상 동일한 결과가 나온다.',
-          '빼기 — 뒤 도형(사각형)으로 앞 도형(원)을 오려내어 사각형 전체가 그대로 유지된다.'
+          '겹치기(레이어)는 도형을 쌓아서 형태를 만들며, 쌓는 순서가 중요하다(아래=큰 틀, 위=디테일).',
+          '겹치기(레이어)에서는 디테일(눈)을 맨 아래에 두고 큰 틀(얼굴)을 맨 위에 쌓아야 눈이 얼굴 위로 보인다.',
+          '합치기(Union)는 여러 도형을 하나의 덩어리로 합치는 방법으로, 원 여러 개를 합쳐 구름 모양을 만들 수 있다.',
+          '빼기(Subtract)는 앞 도형으로 뒤 도형을 오려내는 방법으로, 원-원=초승달 또는 사각형-원=구멍 뚫린 모양을 만든다.',
+          '교차(Intersect)는 겹친 부분만 남기는 방법으로, 두 원의 교집합을 이용해 렌즈나 눈 모양을 만들 수 있다.'
         ],
         answer: 1,
-        explanation: '도형 조합 방법 4가지는 ① <strong>겹치기(레이어)</strong>: 도형을 쌓아 형태를 만들며 <strong>쌓는 순서가 중요</strong> ② <strong>합치기</strong>: 여러 도형을 하나의 덩어리로 합침 ③ <strong>빼기</strong>: <strong>앞 도형으로 뒤 도형을 오려냄</strong> ④ <strong>교차</strong>: <strong>겹친 부분만 남김</strong>입니다.'
+        explanation: '<strong>겹치기(레이어)</strong>는 쌓는 순서가 매우 중요하며, <strong>아래=큰 틀(얼굴 원), 위=디테일(눈 원)</strong> 순으로 쌓아야 디테일이 가려지지 않습니다.'
       },
       {
         id: 19, domain: 'ai', kind: 'mcq', points: 4,
-        stem: '<strong>캐릭터를 도형으로 만드는 공식</strong>(몸통 · 얼굴 · 팔다리 · 특징 요소)에 대한 설명으로 옳지 <u>않은</u> 것은?',
+        stem: '<strong>캐릭터를 도형으로 만드는 공식</strong>과 제작 <strong>추천 순서</strong>에 대한 설명으로 옳지 <u>않은</u> 것은?',
         options: [
-          '몸통은 기본 도형 하나로 시작하며, 어떤 도형을 선택하느냐에 따라 캐릭터의 성격이 결정된다.',
-          '얼굴은 눈·코·입 등의 위치와 간격만 바꾸어도 캐릭터의 표정과 인상이 크게 달라진다.',
-          '팔다리는 단순할수록 좋으며, 캐릭터 콘셉트에 따라 아예 생략해도 괜찮다.',
-          '특징 요소는 다른 캐릭터와 확실히 구별되도록 만드는 한 가지 핵심 아이디어이다.',
-          '팔다리는 사실적인 비율과 관절을 최대한 복잡하게 묘사해야 하며 절대 생략해서는 안 된다.'
+          '몸통은 큰 도형 하나로 구성하며, 도형 선택이 캐릭터의 성격(원형=귀엽다, 사각형=단단하다, 삼각형=날카롭다)을 결정한다.',
+          '얼굴은 눈·코·입 등의 위치와 간격만 바꾸어도 표정이 달라진다.',
+          '팔다리는 둥근 사각형(막대) 또는 원으로 만들며, 단순할수록 좋고 안 보이게 생략해도 괜찮다.',
+          '특징 요소는 안경·리본·모자 등 캐릭터를 구별하는 한 가지 아이디어만 추가하는 것이 좋다.',
+          '캐릭터 제작 시 추천하는 순서는 「개성(특징) > 동작(팔다리) > 표정(얼굴) > 형태(몸통)」이다.'
         ],
         answer: 4,
-        explanation: '캐릭터 도형 제작 공식에서 <strong>팔다리는 단순할수록 좋으며 생략해도 OK</strong>입니다. 몸통은 도형 선택이 성격을 결정하고, 얼굴은 눈·코·입의 위치·간격 변화만으로 표정이 달라지며, 특징 요소는 캐릭터를 구별하는 한 가지 아이디어입니다.'
+        explanation: '학습지의 캐릭터 제작 <strong>추천 순서</strong>는 <strong>형태(몸통) &gt; 표정(얼굴) &gt; 동작(팔다리) &gt; 개성(특징)</strong> 순입니다.'
       },
       {
         id: 20, domain: 'ai', kind: 'mcq', points: 4,
-        stem: '일러스트레이터의 <strong>벡터 드로잉·편집 도구와 저장 포맷</strong>에 대한 설명으로 옳지 <u>않은</u> 것은?',
+        stem: '다음 그림과 같이 <strong>일러스트레이터 패스파인더(Pathfinder)</strong> 패널 및 <strong>피그마(Figma) 패스파인더</strong> 기능을 설명한 것으로 옳지 <u>않은</u> 것은?',
+        svg: 'pathfinderPanel',
         options: [
-          'Clipping Mask(클리핑 마스크)를 적용할 때 틀 역할을 하는 도형은 반드시 가장 맨 아래(최하단)에 두어야 한다.',
-          'Pen Tool(펜 도구)은 앵커 포인트와 방향선(핸들)으로 직선과 베지어 곡선을 정교하게 그린다.',
-          'Direct Selection Tool(직접 선택 도구)은 개별 앵커 포인트를 선택해 도형의 일부 형태를 수정할 때 사용한다.',
-          'Image Trace(이미지 추적) 기능은 비트맵 이미지나 스케치를 벡터 패스로 변환할 때 활용한다.',
-          '제작한 벡터 그래픽은 확대·축소해도 깨지지 않는 AI, SVG, PDF, EPS 등의 포맷으로 저장할 수 있다.'
+          '그림의 (A)는 겹친 부분만 남기는 Exclude이고, (B)는 겹친 부분만 빼는 Intersect이다.',
+          '일러스트레이터 패스파인더의 분할하기(Divide)는 겹친 도형들을 경계에 따라 개별 조각으로 나눈다.',
+          '일러스트레이터 패스파인더에는 앞 오브젝트 빼기(Minus Front) 외에 뒤 오브젝트 빼기(Minus Back)와 윤곽 보여주기(Outline)도 있다.',
+          '피그마(Figma)에서 도형을 2개 이상 선택하면 Union, Subtract, Intersect, Exclude selection으로 조합할 수 있다.',
+          '피그마(Figma)의 Flatten selection(Ctrl+E)은 선택한 여러 벡터 도형을 하나의 단일 벡터로 병합하는 기능이다.'
         ],
         answer: 0,
-        explanation: '일러스트레이터의 Clipping Mask(Ctrl+7)는 <strong>가장 맨 위(최상단)</strong>에 위치한 도형이 마스크 틀 역할을 합니다. (포토샵 클리핑 마스크는 아래 레이어가 틀 역할)'
+        explanation: '<strong>(A) 겹친 부분만 남기기 = Intersect</strong>이고, <strong>(B) 겹친 부분만 빼기 = Exclude</strong>입니다. ①은 두 명칭이 서로 바뀌었습니다.'
       },
       {
         id: 21, shortNo: 1, domain: '2d', kind: 'short', points: 4,
